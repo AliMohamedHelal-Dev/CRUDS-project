@@ -1,0 +1,15 @@
+*{
+    box-sizing:border-box;
+    
+}
+
+body{
+    background: white;
+    color: black;
+    transition: 0.3s;
+}
+.dark{
+    background: #111;
+    color:aliceblue;
+}
+
