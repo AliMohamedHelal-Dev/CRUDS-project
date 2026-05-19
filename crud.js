@@ -65,6 +65,7 @@ create.onclick = function (){
         mode='create'
         count.style.display='block';
         create.innerHTML='Create';
+        clearInputs()
     }
    }
    else{
