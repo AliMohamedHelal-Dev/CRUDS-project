@@ -47,26 +47,32 @@ create.onclick = function (){
         category:category.value,
         count:count.value
     }
-    if(mode==='create')
+   if(title.value!=''&& price.value!='' && category.value!='' 
+    && isNaN(category.value)&& isNaN(title.value)){
+     if(mode==='create')
     { if(count.value>1 && count.value <51){
         for(let i=0; i<count.value;i++){
             dataproduct.push(product);
         }
+        clearInputs();
     }
     else{
         dataproduct.push(product);
+        clearInputs();
     }}
     else{
         dataproduct[index]=product;
         mode='create'
         count.style.display='block';
         create.innerHTML='Create';
-
-
-
     }
+   }
+   else{
+    alert('Please enter valid data');
+    
+   }
     localStorage.setItem('products' , JSON.stringify(dataproduct));
-    clearInputs();
+    
     showProduct();
 }
 
@@ -119,16 +125,25 @@ function showProduct(){
 showProduct();
 //deleteAll
 function deleteAll(){
-    localStorage.clear();
-    dataproduct.splice(0);
-    showProduct();
+    let confirmDelete = confirm("Are you sure you want to delete all products?");
+
+    if (confirmDelete) {
+        localStorage.clear();
+        dataproduct.splice(0);
+        showProduct();
+    }
 }
 
 //delete
 function deleteProduct(i){
-    dataproduct.splice(i,1);
-    localStorage.products = JSON.stringify(dataproduct);    
-    showProduct();
+    
+    let confirmDelete = confirm("Are you sure?");
+
+    if (confirmDelete === true) {
+        dataproduct.splice(i, 1);
+        localStorage.products = JSON.stringify(dataproduct);
+        showProduct();
+    }
 }
 
 //update
@@ -166,18 +181,82 @@ function getSearch(id){
         search.placeholder='Searsh By Category';
     }
     search.focus();
+    search.value='';
+    showProduct();
 }
 function serchproduct(value){
-    for(let i=0;i<dataproduct.length;i++){
-        if(searchMode=='searchtitle'){
-        
-        
+    let table='';
+    
+        if(searchMode=='title'){
+            for(let i=0;i<dataproduct.length;i++){
+                if(dataproduct[i].title.includes(value)){
+                table+=`
+                    <tr>
+                        <td>${i+1}</td>
+                        <td>${dataproduct[i].title}</td>
+                        <td>${dataproduct[i].price}</td>
+                        <td>${dataproduct[i].taxes}</td>
+                        <td>${dataproduct[i].ads}</td>
+                        <td>${dataproduct[i].discount}</td>
+                        <td>${dataproduct[i].total}</td>
+                        <td>${dataproduct[i].category}</td>
+                        <td><button id="update" onclick="updateProduct(${i})" >UPDATE</button></td>
+                        <td><button id="delete" onclick="deleteProduct(${i})">DELETE</button></td>
+                    </tr>
+        `;
+            }
+            
+            }
+        }
+
+        else{
+            for(let i=0;i<dataproduct.length;i++){
+                if(dataproduct[i].category.includes(value)){
+                table+=`
+                    <tr>
+                        <td>${i+1}</td>
+                        <td>${dataproduct[i].title}</td>
+                        <td>${dataproduct[i].price}</td>
+                        <td>${dataproduct[i].taxes}</td>
+                        <td>${dataproduct[i].ads}</td>
+                        <td>${dataproduct[i].discount}</td>
+                        <td>${dataproduct[i].total}</td>
+                        <td>${dataproduct[i].category}</td>
+                        <td><button id="update" onclick="updateProduct(${i})" >UPDATE</button></td>
+                        <td><button id="delete" onclick="deleteProduct(${i})">DELETE</button></td>
+                    </tr>
+        `;
+            }
+            
+            }
+
+
+
+        }
+    
+    
+    
+
+        document.getElementById('tbody').innerHTML=table;
+    
+    
+    
     }
-    else{
+    
+    // dark mode , light mode 
+    let modeBtn = document.getElementById("modeBtn");
 
+modeBtn.onclick = function () {
+
+    document.body.classList.toggle("dark");
+    document.body.classList.toggle("white");
+
+    if (document.body.classList.contains("dark")) {
+        modeBtn.innerHTML = "☀️";
+    } else {
+        modeBtn.innerHTML = "🌙";
     }
-    }
-
-
-
 }
+
+
+

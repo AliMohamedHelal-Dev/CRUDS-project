@@ -6,6 +6,86 @@
     <title>CRUDS</title>
 </head>
 <body>
+    <button id="modeBtn" class="dark" >🌙</button>
+    <div class="crud">
+        <!--this contain the whole page contents ..  -->
+        <div class="head">
+            <h2>CRUDS</h2>
+            <p>PRODUCT MANAGEMENT SYSTEM </p>
+            <!--only headlines -->
+        </div>
+        <!-- ***************** -->
+
+
+
+        <div class="inputs">
+            <input type="text"  id="title" placeholder="Title">
+            <div class="price">
+                <input type="number" placeholder="Price" id="price">
+                <input type="number" placeholder="Taxes" id="taxes">
+                <input type="number" placeholder="Ads" id="ads">
+                <input type="number" placeholder="Discount" id="discount">
+                <small id="total" ></small>
+            </div>
+            <input type="number"  id="count" placeholder="Count">
+            <input type="text"  id="category" placeholder="Category">
+            <button id="create"> Create  </button>
+        </div>
+        <!-- *****************-->
+
+
+
+        <div class="outputs">
+            <div class="search">
+                <input type="text" onkeyup="serchproduct(this.value)" placeholder="Search" id="search">
+                <div class="btnsearch">
+                    <button  onclick=" getSearch(this.id)" id="searchtitle">Search By Title </button>
+                    <button  onclick=" getSearch(this.id)" id="searchcategory">Search By Category </button>
+                </div>
+            </div>
+            <div id="deleteall">
+                
+            </div>
+            <table>
+                <tr>
+                    <th>ID</th>
+                    <th>TITLE</th>
+                    <th>PRICE</th>
+                    <th>TAXES</th>
+                    <th>ADS</th>
+                    <th>DISCOUNT</th>
+                    <th>TOTAl</th>
+                    <th>CATEGORY</th>
+                    <th>UPDATE</th>
+                    <th>DELETE</th>
+
+                </tr>
+                <tbody id="tbody">
+                    <tr>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td><button id="update">UPDATE</button></td>
+                        <td><button id="delete">DELETE</button></td>
+
+                    </tr>
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+
+
+
+
+    </div>
 
 
 
